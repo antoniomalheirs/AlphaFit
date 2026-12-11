@@ -1,0 +1,622 @@
+// prisma/schema.prisma
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Role {
+  PROVIDER
+  CLIENT
+  ADMIN
+}
+
+enum TrainingType {
+  COSTAS
+  PEITO
+  PERNAS
+  OMBRO
+  BRACOS
+  CORE
+  CARDIO
+  CORPO_TODO
+  GERAL
+}
+
+enum MuscleGroup {
+  PEITO
+  COSTAS
+  PERNAS
+  OMBRO
+  BRACOS
+  CORE
+  GLUTEOS
+  CARDIO
+  OUTRO
+}
+
+enum ExerciseType {
+  NORMAL      // Série convencional (padrão)
+  DROP_SET    // Drop-set com quedas progressivas
+  SUPERSET    // Dois exercícios consecutivos sem descanso
+  PYRAMID     // Pirâmide crescente/decrescente
+}
+
+enum BadgeType {
+  FIRST_WORKOUT      // First completed workout
+  STREAK_7           // 7 day streak
+  STREAK_14          // 14 day streak
+  STREAK_30          // 30 day streak
+  STREAK_100         // 100 day streak
+  WORKOUTS_10        // 10 total workouts
+  WORKOUTS_50        // 50 total workouts
+  WORKOUTS_100       // 100 total workouts
+  EARLY_BIRD         // Workout before 7am
+  NIGHT_OWL          // Workout after 10pm
+  
+  // Muscle Group Mastery (10 workouts each)
+  MASTER_COSTAS      // 10 back workouts
+  MASTER_PEITO       // 10 chest workouts
+  MASTER_PERNAS      // 10 leg workouts
+  MASTER_OMBRO       // 10 shoulder workouts
+  MASTER_BRACOS      // 10 arms workouts
+  MASTER_CORE        // 10 core workouts
+}
+
+enum SessionStatus {
+  SCHEDULED          // Agendado (futuro)
+  COMPLETED          // Completado pelo cliente
+  SKIPPED            // Pulado/Não realizado
+  RESCHEDULED        // Reagendado para outra data
+  CANCELLED          // Cancelado
+}
+
+/* ============================
+   Auth (NextAuth)
+============================ */
+model User {
+  id              String    @id @default(cuid())
+  name            String?
+  email           String    @unique
+  passwordHash    String
+  emailVerified   DateTime?
+  image           String?
+
+  username        String?   @unique
+  role            Role      @default(PROVIDER)
+  
+  // Campo de assinatura (flag simples)
+  isPro           Boolean  @default(false)
+
+  // Campos do Stripe (NECESSÁRIOS PARA O CHECKOUT FUNCIONAR)
+  stripeCustomerId    String?  @unique
+  stripeSubscriptionId String? @unique
+  stripePriceId       String?
+  // Data em que o acesso PRO será cancelado (se programado para o futuro)
+  stripeCancelAt      DateTime? // <--- CAMPO ADICIONADO PARA GERENCIAR CANCELAMENTO PROGRAMADO
+
+  accounts      Account[]
+  sessions      Session[]
+
+  // Relação: prestador → seus clientes
+  clients       Client[] @relation("OwnerClients")
+
+  // Templates de exercício criados por este usuário
+  exerciseTemplates ExerciseTemplate[]
+
+  // Relação: este user é o "login" de um Client (1–1)
+  clientLoginOf Client? @relation("ClientLoginUser")
+
+  // Ex.: seus outros domínios
+  todos           Todo[]
+  clientTasks     ClientTask[]
+
+  // Threads em que este user é o treinador
+  trainerFeedbackThreads FeedbackThread[] @relation("TrainerFeedbackThreads")
+
+  // Mensagens de feedback que este user escreveu (cliente ou treinador)
+  feedbackMessages        FeedbackMessage[]
+
+  // Avaliações físicas feitas por este treinador (provider)
+  assessments             ClientAssessment[] @relation("ProviderAssessments")
+  // Tokens de reset de senha (1–N)
+  passwordResetTokens PasswordResetToken[]
+  
+  // Two-Factor Authentication (2FA)
+  twoFactorEnabled   Boolean   @default(false)
+  twoFactorSecret    String?   // Encrypted TOTP secret
+  
+  // Sessões ativas (Session Management)
+  userSessions UserSession[]
+  sessionGamificationRewards SessionGamificationReward[]
+  
+  // Push Notification Subscriptions
+  pushSubscriptions PushSubscription[]
+
+  // Gamification - Streak tracking
+  currentStreak    Int       @default(0)
+  longestStreak    Int       @default(0)
+  lastTrainingDate DateTime?
+  totalWorkouts    Int       @default(0)
+  
+  // Gamification - Streak Freeze System
+  streakFreezes      Int       @default(0)     // Available freezes
+  streakFreezeUsedAt DateTime?                 // Last time freeze was used
+  
+  // Gamification - Workout counts by training type (for muscle badges)
+  workoutsCostas     Int       @default(0)
+  workoutsPeito      Int       @default(0)
+  workoutsPernas     Int       @default(0)
+  workoutsOmbro      Int       @default(0)
+  workoutsBracos     Int       @default(0)
+  workoutsCore       Int       @default(0)
+  
+  // Gamification - Daily Login Bonus
+  dailyBonusStreak   Int       @default(0)     // Current consecutive login days (1-7)
+  lastDailyBonusAt   DateTime?                 // Last bonus claim date
+  
+  // Gamification - XP and Levels
+  xp               Int       @default(0)
+  level            Int       @default(1)
+  
+  // Badges earned by this user
+  badges Badge[]
+
+  // [OTIMIZAÇÃO] Índice para buscas por role (listagem de providers/clients)
+  @@index([role])
+}
+
+// Model para Session Management - rastrear sessões ativas do usuário
+model UserSession {
+  id           String   @id @default(cuid())
+  userId       String
+  sessionToken String   @unique
+  ipAddress    String?
+  userAgent    String?
+  deviceName   String?  // Parsed from userAgent (e.g., "Chrome on Windows")
+  lastActive   DateTime @default(now())
+  createdAt    DateTime @default(now())
+  isRevoked    Boolean  @default(false)
+  
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  @@index([userId])
+}
+
+
+model Account {
+  id                String  @id @default(cuid())
+  userId            String
+  type              String
+  provider          String
+  providerAccountId String
+  refresh_token     String?
+  access_token      String?
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String?
+  session_state     String?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+  // [OTIMIZAÇÃO] Índice para lookup de contas por usuário
+  @@index([userId])
+}
+
+model Session {
+  id           String    @id @default(cuid())
+  sessionToken String    @unique
+  userId       String
+  expires      DateTime
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  // [OTIMIZAÇÃO] Índice para limpeza de sessões expiradas e lookup por userId
+  @@index([userId])
+  @@index([expires])
+}
+
+model VerificationToken {
+  identifier String
+  token      String    @unique
+  expires    DateTime
+
+  @@unique([identifier, token])
+}
+
+/* ============================
+   Domínio
+============================ */
+model Todo {
+  id        Int      @id @default(autoincrement())
+  title     String
+  done      Boolean  @default(false)
+  userId    String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt, id])
+}
+
+model ClientTask {
+  id            Int          @id @default(autoincrement())
+  title         String
+  description   String?
+  done          Boolean      @default(false)
+  daysOfWeek    Json?
+  dailyDone     Json?
+  clientId      Int
+  ownerId       String
+  trainingType  TrainingType @default(GERAL)
+  createdAt     DateTime     @default(now())
+  updatedAt     DateTime     @updatedAt
+
+  client          Client                 @relation(fields: [clientId], references: [id], onDelete: Cascade)
+  owner           User                   @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  exercises       ClientTaskExercise[]
+
+  // Threads de feedback ligados a esta tarefa
+  feedbackThreads FeedbackThread[]
+  
+  // Sessões agendadas desta tarefa (calendário)
+  sessions        TrainingSession[]
+
+  // [OTIMIZAÇÃO] Índices compostos para buscas rápidas (Dashboard e Listagem)
+  @@index([clientId, createdAt])
+  @@index([ownerId, createdAt])
+  @@index([clientId, done, updatedAt])
+  @@index([ownerId, done, updatedAt])
+}
+
+/* ============================
+   Calendário - Sessões de Treino
+============================ */
+
+model TrainingSession {
+  id              Int           @id @default(autoincrement())
+  
+  // Relação com a tarefa/treino base
+  clientTaskId    Int
+  clientTask      ClientTask    @relation(fields: [clientTaskId], references: [id], onDelete: Cascade)
+  
+  // Data e hora agendada
+  scheduledAt     DateTime      // Data/hora do treino agendado
+  
+  // Data e hora de conclusão (quando foi feito)
+  completedAt     DateTime?
+  
+  // Status da sessão
+  status          SessionStatus @default(SCHEDULED)
+  
+  // Notas do cliente ou trainer sobre esta sessão específica
+  notes           String?
+  
+  // Duração em minutos (registrada após conclusão)
+  durationMinutes Int?
+  
+  // Metadados
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+  
+  // [OTIMIZAÇÃO] Índices para buscas rápidas por calendário
+  @@index([scheduledAt])
+  @@index([status, scheduledAt])
+  
+  // Constraint UNIQUE para evitar duplicatas de sessões (mesma tarefa no mesmo dia/hora)
+  @@unique([clientTaskId, scheduledAt], name: "unique_session_per_task_time")
+  gamificationReward SessionGamificationReward?
+}
+
+// Cliente pertence a um prestador (ownerId) e pode ter um User próprio (authUserId)
+model Client {
+  id          Int      @id @default(autoincrement())
+
+  // Dono/prestador
+  ownerId     String
+  owner       User     @relation("OwnerClients", fields: [ownerId], references: [id], onDelete: Cascade)
+
+  // Dados
+  name        String
+  email       String?
+  phone       String?
+  notes       String?
+  active      Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  // Login do cliente (User com role=CLIENT) — relação 1–1
+  // Se o User for deletado, o cliente perde o login mas não é deletado
+  authUserId  String?  @unique
+  authUser    User?    @relation("ClientLoginUser", fields: [authUserId], references: [id], onDelete: SetNull)
+
+  // Tarefas atribuídas pelo prestador para este cliente
+  tasks       ClientTask[]
+
+  // Threads de feedback deste cliente
+  feedbackThreads FeedbackThread[]
+
+  // Avaliações físicas / corporais deste cliente
+  assessments ClientAssessment[]
+
+  // [OTIMIZAÇÃO] Índices para listagem rápida de clientes
+  @@index([ownerId, createdAt])
+  @@index([ownerId, name])
+  
+  @@unique([ownerId, email])
+}
+
+model ExerciseTemplate {
+  id                 Int           @id @default(autoincrement())
+  ownerId            String
+  name               String
+  description        String?
+  videoUrl           String?
+  imageUrl           String?
+  tips               String?
+  primaryMuscle      MuscleGroup
+  secondaryMuscles   String?
+  exerciseType       ExerciseType  @default(NORMAL)
+  isPublic           Boolean       @default(false)
+  createdAt          DateTime      @default(now())
+  updatedAt          DateTime      @updatedAt
+
+  owner              User          @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  clientExercises    ClientTaskExercise[]
+
+  /// Configuração específica do tipo (drop-set config, pyramid config, etc.)
+  exerciseTypeConfig Json?
+
+  @@index([ownerId])
+}
+
+model ClientTaskExercise {
+  id                  Int          @id @default(autoincrement())
+  clientTaskId        Int
+  exerciseTemplateId  Int?
+  customName          String
+  customDescription   String?
+  order               Int          @default(0)
+
+  sets                Int
+  repsMin             Int
+  repsMax             Int
+  restSeconds         Int?
+  tempo               String?
+  loadSuggestion      String?
+
+  // Tipo de execução do exercício
+  exerciseType        ExerciseType  @default(NORMAL)
+  /// Configuração específica do tipo (drop-set config, pyramid config, etc.)
+  exerciseTypeConfig  Json?
+  /// ID de grupo para supersets (exercícios com mesmo ID são executados juntos)
+  supersetGroupId     String?
+  /// Ordem dentro do superset (1 = primeiro exercício, 2 = segundo)
+  supersetOrder       Int?
+
+  /// Progresso de séries por dia, ex: { "MONDAY": [true, false, true] }
+  setsProgress        Json?
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+
+  clientTask          ClientTask        @relation(fields: [clientTaskId], references: [id], onDelete: Cascade)
+  // Se o template for deletado, o exercício fica órfão mas não é deletado (preserva histórico do treino)
+  template            ExerciseTemplate? @relation(fields: [exerciseTemplateId], references: [id], onDelete: SetNull)
+
+  @@index([clientTaskId])
+  @@index([exerciseTemplateId])
+}
+
+/* ============================
+   Feedback / Chat Cliente ↔ Treinador
+============================ */
+
+model FeedbackThread {
+  id           Int      @id @default(autoincrement())
+
+  // Cliente que abriu a conversa
+  client       Client   @relation(fields: [clientId], references: [id], onDelete: Cascade)
+  clientId     Int
+
+  // Treinador (User com role=PROVIDER)
+  trainer      User     @relation("TrainerFeedbackThreads", fields: [trainerId], references: [id], onDelete: Cascade)
+  trainerId    String
+
+  // Opcional: tarefa específica desta conversa
+  clientTask   ClientTask? @relation(fields: [clientTaskId], references: [id], onDelete: Cascade)
+  clientTaskId Int?
+
+  messages     FeedbackMessage[]
+
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  // [OTIMIZAÇÃO] Índices para ordenar inbox de mensagens por data de atualização
+  @@index([trainerId, updatedAt])
+  @@index([clientId, updatedAt])
+  
+  @@index([clientTaskId])
+}
+
+model FeedbackMessage {
+  id           Int      @id @default(autoincrement())
+  thread       FeedbackThread @relation(fields: [threadId], references: [id], onDelete: Cascade)
+  threadId     Int
+
+  author       User     @relation(fields: [authorId], references: [id], onDelete: Cascade)
+  authorId     String
+
+  content      String
+  isFromClient Boolean
+
+  createdAt    DateTime @default(now())
+
+  @@index([threadId])
+  @@index([authorId])
+  @@index([threadId, createdAt])
+  @@index([authorId, createdAt])
+}
+
+/* ============================
+   Avaliações físicas do cliente
+============================ */
+
+model ClientAssessment {
+  id             Int      @id @default(autoincrement())
+
+  // Cliente avaliado
+  client         Client   @relation(fields: [clientId], references: [id], onDelete: Cascade)
+  clientId       Int
+
+  // Provider que realizou a avaliação
+  provider       User     @relation("ProviderAssessments", fields: [providerId], references: [id], onDelete: Cascade)
+  providerId     String
+
+  // Data da avaliação
+  assessmentDate DateTime @default(now())
+
+  // Medidas principais
+  weightKg       Float?
+  heightCm       Float?
+  bodyFatPct     Float?
+  bmi            Float?
+  
+  // Perímetros / circunferências
+  chestCm        Float?
+  waistCm        Float?
+  hipCm          Float?
+  thighCm        Float?
+  armCm          Float?
+
+  // Observações gerais
+  notes          String?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  @@index([clientId])
+  @@index([providerId])
+  @@index([assessmentDate])
+}
+
+/* ============================
+   Auditoria e Jobs
+============================ */
+
+model AuditLog {
+  id          String   @id @default(cuid())
+  action      String
+  actorId     String?
+  actorRole   Role?
+  targetType  String
+  targetId    String?
+  requestId   String?
+  ip          String?
+  userAgent   String?
+  metadata    Json?
+  createdAt   DateTime @default(now())
+
+  @@index([action, createdAt])
+  @@index([targetType, targetId])
+  @@index([actorId, createdAt])
+  @@index([createdAt, id])
+}
+
+model BackgroundJob {
+  id         String   @id @default(cuid())
+  type       String
+  payload    Json?
+  runAt      DateTime @default(now())
+  attempts   Int      @default(0)
+  maxAttempts Int     @default(5)
+  status     String   @default("pending") // pending | running | completed | failed
+  lastError  String?
+  lockedBy   String?
+  lockedAt   DateTime?
+  deadLetteredAt DateTime?
+  deadLetterReason String?
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([type, status, runAt])
+  @@index([status, runAt])
+  @@index([status, updatedAt, id])
+}
+
+model StripeWebhookEvent {
+  eventId     String    @id
+  eventType   String
+  receivedAt  DateTime  @default(now())
+  processedAt DateTime?
+
+  @@index([processedAt, receivedAt])
+}
+
+model SessionGamificationReward {
+  id          String          @id @default(cuid())
+  sessionId   Int             @unique
+  userId      String
+  attempts    Int             @default(0)
+  lastError   String?
+  processedAt DateTime?
+  createdAt   DateTime        @default(now())
+
+  session TrainingSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  user    User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([processedAt, createdAt])
+  @@index([userId, createdAt])
+}
+
+model PasswordResetToken {
+  id        Int      @id @default(autoincrement())
+  userId    String
+  tokenHash String   @unique
+  expiresAt DateTime
+  usedAt    DateTime?
+
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now())
+
+  @@index([userId])
+}
+
+/* ============================
+   Push Notifications
+============================ */
+
+model PushSubscription {
+  id          String   @id @default(cuid())
+  userId      String
+  endpoint    String   @unique
+  p256dh      String   // Public key para criptografia
+  auth        String   // Auth secret
+  userAgent   String?  // Identificar dispositivo/browser
+  createdAt   DateTime @default(now())
+  
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  @@index([userId])
+}
+
+/* ============================
+   Gamification - Badges
+============================ */
+
+model Badge {
+  id        String    @id @default(cuid())
+  userId    String
+  type      BadgeType
+  earnedAt  DateTime  @default(now())
+  
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  @@unique([userId, type]) // Each user can only earn each badge once
+}

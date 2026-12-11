@@ -1,0 +1,1347 @@
+@import "tailwindcss";
+
+/* ===========================
+   🎨 THEME PALETTE (LIGHT/DARK)
+   Redesigned for accessibility (WCAG AA) and visual clarity
+   =========================== */
+
+:root {
+  /* Core colors - Light theme */
+  --background: #f8fafc;
+  --foreground: #1e293b;
+
+  --surface: #ffffff;
+  --surface-muted: #f1f5f9;
+  --border-subtle: #e2e8f0;
+  --border-strong: #cbd5e1;
+
+  --primary: #16a34a;
+  --primary-soft: #dcfce7;
+  --primary-foreground: #052e16;
+
+  --muted: #64748b;
+  --muted-foreground: #334155;
+  /* Improved contrast for accessibility WCAG AA */
+
+  --danger: #dc2626;
+  --warning: #d97706;
+  --info: #0284c7;
+
+  /* Secondary & Tertiary accents */
+  --secondary: #8b5cf6;
+  --secondary-soft: #ede9fe;
+  --secondary-foreground: #4c1d95;
+
+  --tertiary: #f97316;
+  --tertiary-soft: #fff7ed;
+  --tertiary-foreground: #9a3412;
+
+  /* RGB values for opacity utilities */
+  --primary-rgb: 22, 163, 74;
+  --danger-rgb: 220, 38, 38;
+  --secondary-rgb: 139, 92, 246;
+
+  /* Simplified shadows */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.04);
+  --shadow-md: 0 2px 8px rgba(0, 0, 0, 0.06);
+  --shadow-lg: 0 4px 16px rgba(0, 0, 0, 0.08);
+  --shadow-xl: 0 8px 32px rgba(0, 0, 0, 0.12);
+  --shadow-glow: 0 0 24px rgba(22, 163, 74, 0.25);
+
+  /* Complete Border Radius System */
+  --radius-none: 0;
+  --radius-xs: 0.25rem;
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.25rem;
+  --radius-2xl: 1.5rem;
+  --radius-3xl: 2rem;
+  --radius-full: 9999px;
+
+  /* Skeleton */
+  --skeleton-base: #e2e8f0;
+  --skeleton-glow: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.6), transparent);
+
+  color-scheme: light;
+
+  /* Simplified badge system - 4 variants */
+  --badge-success-bg: #dcfce7;
+  --badge-success-border: #86efac;
+  --badge-success-text: #166534;
+
+  --badge-warning-bg: #fef3c7;
+  --badge-warning-border: #fcd34d;
+  --badge-warning-text: #92400e;
+
+  --badge-danger-bg: #fee2e2;
+  --badge-danger-border: #fca5a5;
+  --badge-danger-text: #991b1b;
+
+  --badge-neutral-bg: #f1f5f9;
+  --badge-neutral-border: #cbd5e1;
+  --badge-neutral-text: #475569;
+
+  /* Legacy badge support - mapped to new system */
+  --badge-muscle-peito-bg: var(--badge-danger-bg);
+  --badge-muscle-peito-border: var(--badge-danger-border);
+  --badge-muscle-peito-text: var(--badge-danger-text);
+
+  --badge-muscle-costas-bg: #dbeafe;
+  --badge-muscle-costas-border: #93c5fd;
+  --badge-muscle-costas-text: #1e40af;
+
+  --badge-muscle-pernas-bg: var(--badge-success-bg);
+  --badge-muscle-pernas-border: var(--badge-success-border);
+  --badge-muscle-pernas-text: var(--badge-success-text);
+
+  --badge-muscle-ombro-bg: var(--badge-warning-bg);
+  --badge-muscle-ombro-border: var(--badge-warning-border);
+  --badge-muscle-ombro-text: var(--badge-warning-text);
+
+  --badge-muscle-bracos-bg: #ede9fe;
+  --badge-muscle-bracos-border: #c4b5fd;
+  --badge-muscle-bracos-text: #5b21b6;
+
+  --badge-muscle-core-bg: var(--badge-warning-bg);
+  --badge-muscle-core-border: var(--badge-warning-border);
+  --badge-muscle-core-text: var(--badge-warning-text);
+
+  --badge-muscle-cardio-bg: #fce7f3;
+  --badge-muscle-cardio-border: #f9a8d4;
+  --badge-muscle-cardio-text: #9d174d;
+
+  --badge-muscle-corpo-todo-bg: var(--badge-success-bg);
+  --badge-muscle-corpo-todo-border: var(--badge-success-border);
+  --badge-muscle-corpo-todo-text: var(--badge-success-text);
+
+  --badge-muscle-geral-bg: var(--badge-neutral-bg);
+  --badge-muscle-geral-border: var(--badge-neutral-border);
+  --badge-muscle-geral-text: var(--badge-neutral-text);
+
+  --badge-status-active-bg: var(--badge-success-bg);
+  --badge-status-active-border: var(--badge-success-border);
+  --badge-status-active-text: var(--badge-success-text);
+
+  --badge-status-inactive-bg: var(--badge-neutral-bg);
+  --badge-status-inactive-border: var(--badge-neutral-border);
+  --badge-status-inactive-text: var(--badge-neutral-text);
+}
+
+/* Dark theme - Polished */
+:root[data-theme="dark"] {
+  --background: #0a0f1a;
+  --foreground: #f1f5f9;
+
+  --surface: #141b2d;
+  --surface-muted: #1e293b;
+  --surface-elevated: #243044;
+  --border-subtle: #334155;
+  --border-strong: #475569;
+
+  --primary: #22c55e;
+  --primary-soft: #166534;
+  --primary-foreground: #ecfdf5;
+  --primary-rgb: 34, 197, 94;
+
+  --secondary: #a78bfa;
+  --secondary-soft: #4c1d95;
+  --secondary-foreground: #ede9fe;
+  --secondary-rgb: 167, 139, 250;
+
+  --tertiary: #fb923c;
+  --tertiary-soft: #9a3412;
+  --tertiary-foreground: #fff7ed;
+
+  --muted: #64748b;
+  --muted-foreground: #94a3b8;
+
+  --danger: #f87171;
+  --danger-rgb: 248, 113, 113;
+  --warning: #fbbf24;
+  --info: #38bdf8;
+
+  /* Enhanced shadows for dark mode */
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.4), 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.5), 0 2px 4px rgba(0, 0, 0, 0.3);
+  --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.6), 0 4px 8px rgba(0, 0, 0, 0.4);
+  --shadow-xl: 0 16px 48px rgba(0, 0, 0, 0.7);
+  --shadow-glow: 0 0 30px rgba(34, 197, 94, 0.3);
+  --shadow-glow-purple: 0 0 30px rgba(167, 139, 250, 0.3);
+
+  /* Dark gradients */
+  --gradient-surface: linear-gradient(135deg, #141b2d 0%, #1e293b 100%);
+  --gradient-primary: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+  --gradient-card: linear-gradient(145deg, #1e293b 0%, #141b2d 100%);
+
+  --skeleton-base: #1e293b;
+  --skeleton-glow: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.08), transparent);
+
+  color-scheme: dark;
+
+  /* Dark badge colors */
+  --badge-success-bg: #14532d;
+  --badge-success-border: #22c55e;
+  --badge-success-text: #bbf7d0;
+
+  --badge-warning-bg: #78350f;
+  --badge-warning-border: #f59e0b;
+  --badge-warning-text: #fef3c7;
+
+  --badge-danger-bg: #7f1d1d;
+  --badge-danger-border: #f87171;
+  --badge-danger-text: #fee2e2;
+
+  --badge-neutral-bg: #334155;
+  --badge-neutral-border: #64748b;
+  --badge-neutral-text: #e2e8f0;
+
+  /* Legacy badge support - dark */
+  --badge-muscle-peito-bg: var(--badge-danger-bg);
+  --badge-muscle-peito-border: var(--badge-danger-border);
+  --badge-muscle-peito-text: var(--badge-danger-text);
+
+  --badge-muscle-costas-bg: #1e3a5f;
+  --badge-muscle-costas-border: #60a5fa;
+  --badge-muscle-costas-text: #dbeafe;
+
+  --badge-muscle-pernas-bg: var(--badge-success-bg);
+  --badge-muscle-pernas-border: var(--badge-success-border);
+  --badge-muscle-pernas-text: var(--badge-success-text);
+
+  --badge-muscle-ombro-bg: var(--badge-warning-bg);
+  --badge-muscle-ombro-border: var(--badge-warning-border);
+  --badge-muscle-ombro-text: var(--badge-warning-text);
+
+  --badge-muscle-bracos-bg: #4c1d95;
+  --badge-muscle-bracos-border: #a78bfa;
+  --badge-muscle-bracos-text: #ede9fe;
+
+  --badge-muscle-core-bg: var(--badge-warning-bg);
+  --badge-muscle-core-border: var(--badge-warning-border);
+  --badge-muscle-core-text: var(--badge-warning-text);
+
+  --badge-muscle-cardio-bg: #831843;
+  --badge-muscle-cardio-border: #f472b6;
+  --badge-muscle-cardio-text: #fce7f3;
+
+  --badge-muscle-corpo-todo-bg: var(--badge-success-bg);
+  --badge-muscle-corpo-todo-border: var(--badge-success-border);
+  --badge-muscle-corpo-todo-text: var(--badge-success-text);
+
+  --badge-muscle-geral-bg: var(--badge-neutral-bg);
+  --badge-muscle-geral-border: var(--badge-neutral-border);
+  --badge-muscle-geral-text: var(--badge-neutral-text);
+
+  --badge-status-active-bg: var(--badge-success-bg);
+  --badge-status-active-border: var(--badge-success-border);
+  --badge-status-active-text: var(--badge-success-text);
+
+  --badge-status-inactive-bg: var(--badge-neutral-bg);
+  --badge-status-inactive-border: var(--badge-neutral-border);
+  --badge-status-inactive-text: var(--badge-neutral-text);
+
+  /* Exercise type badges */
+  --badge-exercise-normal-bg: var(--badge-neutral-bg);
+  --badge-exercise-normal-border: var(--badge-neutral-border);
+  --badge-exercise-normal-text: var(--badge-neutral-text);
+
+  --badge-exercise-dropset-bg: #4c1d95;
+  --badge-exercise-dropset-border: #8b5cf6;
+  --badge-exercise-dropset-text: #ede9fe;
+
+  --badge-exercise-superset-bg: #7c2d12;
+  --badge-exercise-superset-border: #f97316;
+  --badge-exercise-superset-text: #ffedd5;
+
+  --badge-exercise-pyramid-bg: #1e3a5f;
+  --badge-exercise-pyramid-border: #3b82f6;
+  --badge-exercise-pyramid-text: #dbeafe;
+}
+
+/* ===========================
+   🔗 TAILWIND THEME BRIDGE
+   =========================== */
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+
+  --color-border-subtle: var(--border-subtle);
+  --color-border-strong: var(--border-strong);
+
+  --color-primary: var(--primary);
+  --color-primary-soft: var(--primary-soft);
+  --color-primary-foreground: var(--primary-foreground);
+
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+
+  --color-danger: var(--danger);
+
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+/* ===========================
+   🧍 BASE STYLES
+   =========================== */
+
+html {
+  overflow-x: hidden;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  /* Safe area padding for notched devices */
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+  /* Prevent horizontal scrollbar from animations globally */
+  overflow-x: hidden;
+  width: 100%;
+}
+
+/* ===========================
+   📝 TYPOGRAPHY SYSTEM
+   =========================== */
+
+/* Modular type scale - Major Third (1.25) */
+h1,
+.h1 {
+  font-size: clamp(1.75rem, 4vw, 2.441rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  color: var(--foreground);
+}
+
+h2,
+.h2 {
+  font-size: clamp(1.5rem, 3vw, 1.953rem);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  color: var(--foreground);
+}
+
+h3,
+.h3 {
+  font-size: clamp(1.25rem, 2.5vw, 1.563rem);
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  color: var(--foreground);
+}
+
+h4,
+.h4 {
+  font-size: clamp(1.125rem, 2vw, 1.25rem);
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  color: var(--foreground);
+}
+
+h5,
+.h5 {
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--foreground);
+}
+
+h6,
+.h6 {
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.4;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted-foreground);
+}
+
+/* Text utilities */
+.text-display {
+  font-size: clamp(2.25rem, 5vw, 3.052rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+.text-lead {
+  font-size: 1.125rem;
+  line-height: 1.7;
+  color: var(--muted-foreground);
+}
+
+.text-small {
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.text-xs {
+  font-size: 0.75rem;
+  line-height: 1.4;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+/* Improved paragraph spacing */
+p {
+  margin-bottom: 1em;
+}
+
+p:last-child {
+  margin-bottom: 0;
+}
+
+/* Better link styling */
+a:not([class]) {
+  color: var(--primary);
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+a:not([class]):hover {
+  color: var(--primary);
+  text-decoration: underline;
+}
+
+/* ===========================
+   📱 SAFE AREA & TABLET SUPPORT
+   =========================== */
+
+/* Safe area insets for iOS/iPadOS */
+.safe-area-top {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+.safe-area-bottom {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.safe-area-all {
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-right: env(safe-area-inset-right, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  padding-left: env(safe-area-inset-left, 0px);
+}
+
+/* iPad landscape mode - wider layouts */
+@media screen and (min-width: 1024px) and (max-width: 1366px) {
+  .ipad-sidebar {
+    width: 320px;
+  }
+
+  .ipad-content {
+    max-width: calc(100vw - 320px - env(safe-area-inset-left) - env(safe-area-inset-right));
+  }
+}
+
+/* iPad Pro 12.9" and larger tablets */
+@media screen and (min-width: 1366px) {
+  .tablet-grid {
+    display: grid;
+    grid-template-columns: 1fr 2fr 1fr;
+    gap: 2rem;
+  }
+
+  .tablet-sidebar {
+    width: 380px;
+  }
+
+  .tablet-main {
+    max-width: 960px;
+    margin: 0 auto;
+  }
+}
+
+/* Split view on iPad (when app is in half screen) */
+@media screen and (min-width: 507px) and (max-width: 678px) {
+  .split-view-compact {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  .split-view-compact .card-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Touch-optimized controls for tablets */
+@media (pointer: coarse) and (min-width: 768px) {
+  .tablet-touch-target {
+    min-height: 48px;
+    min-width: 48px;
+  }
+
+  /* Larger spacing between interactive elements */
+  .tablet-touch-spacing>*+* {
+    margin-top: 0.75rem;
+  }
+}
+
+/* Keyboard navigation hint (when keyboard attached to iPad) */
+@media (pointer: fine) and (min-width: 768px) {
+  .keyboard-hint {
+    display: inline-flex;
+  }
+}
+
+/* ===========================
+   🧩 COMPONENT CLASSES
+   =========================== */
+
+@layer components {
+
+  /* Compact responsive variants shared by mobile and tablet feature screens. */
+  .compact-stack {
+    @apply space-y-4;
+    @variant lg {
+      @apply space-y-6;
+    }
+  }
+
+  .compact-card {
+    @apply rounded-2xl border border-border-subtle bg-surface p-3 shadow-sm;
+    @variant lg {
+      @apply p-5;
+    }
+  }
+
+  .compact-panel {
+    @apply rounded-2xl border border-border-subtle bg-surface p-4;
+    @variant lg {
+      @apply p-6;
+    }
+  }
+
+  .compact-heading {
+    @apply text-lg font-semibold text-foreground;
+    @variant lg {
+      @apply text-xl;
+    }
+  }
+
+  .compact-touch-target {
+    @apply inline-flex min-h-11 min-w-11 items-center justify-center;
+    @variant lg {
+      @apply min-h-0 min-w-0 p-2;
+    }
+  }
+
+  /* Buttons */
+  .btn {
+    @apply inline-flex items-center justify-center rounded-lg px-6 py-3 text-base font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center rounded-lg px-6 py-3 text-base font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-primary text-primary-foreground hover:bg-primary/90;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .btn-primary:hover {
+    box-shadow: var(--shadow-md);
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center rounded-lg px-6 py-3 text-base font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-transparent text-foreground hover:bg-surface-muted;
+  }
+
+  /* Cards - Premium styling with layered shadows */
+  .card {
+    @apply rounded-xl border border-border-subtle bg-surface;
+    box-shadow:
+      0 1px 2px rgba(0, 0, 0, 0.03),
+      0 4px 12px rgba(0, 0, 0, 0.04);
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .card:hover {
+    transform: translateY(-2px);
+    box-shadow:
+      0 4px 12px rgba(0, 0, 0, 0.06),
+      0 12px 32px rgba(0, 0, 0, 0.08);
+    border-color: rgba(var(--primary-rgb, 22, 163, 74), 0.2);
+  }
+
+  .card-interactive {
+    @apply rounded-xl border border-border-subtle bg-surface cursor-pointer;
+    box-shadow:
+      0 1px 2px rgba(0, 0, 0, 0.03),
+      0 4px 12px rgba(0, 0, 0, 0.04);
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .card-interactive:hover {
+    transform: translateY(-3px) scale(1.005);
+    box-shadow:
+      0 8px 24px rgba(0, 0, 0, 0.08),
+      0 16px 48px rgba(0, 0, 0, 0.06);
+    border-color: rgba(var(--primary-rgb, 22, 163, 74), 0.3);
+  }
+
+  .card-interactive:active {
+    transform: translateY(-1px) scale(0.995);
+  }
+
+  .card-muted {
+    @apply rounded-xl border border-border-subtle bg-surface-muted;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    transition: all 0.2s ease;
+  }
+
+  .card-muted:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+  }
+
+  .card-soft {
+    @apply rounded-xl border border-border-subtle/50 bg-gradient-to-br from-surface to-surface-muted;
+    box-shadow:
+      0 1px 3px rgba(0, 0, 0, 0.02),
+      inset 0 1px 0 rgba(255, 255, 255, 0.5);
+    transition: all 0.2s ease;
+  }
+
+  .card-soft:hover {
+    box-shadow:
+      0 4px 16px rgba(0, 0, 0, 0.05),
+      inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  }
+
+  .card-pill {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-border-subtle bg-surface px-3 py-1 text-xs font-medium text-muted-foreground;
+    transition: all 0.15s ease;
+  }
+
+  .card-pill:hover {
+    background-color: var(--surface-muted);
+    border-color: var(--border-strong);
+  }
+
+  /* Text utilities */
+  .text-muted {
+    @apply text-sm text-muted-foreground;
+  }
+
+  /* Chips */
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-border-subtle bg-surface-muted px-3 py-1 text-xs font-medium text-muted-foreground;
+  }
+
+  .chip-muted {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-border-subtle bg-surface-muted px-3 py-1 text-xs font-medium text-muted-foreground;
+  }
+
+  /* Badges */
+  .badge {
+    @apply inline-flex items-center justify-center rounded-full border px-2.5 py-0.5 text-xs font-medium;
+  }
+
+  .badge-success {
+    background-color: var(--badge-success-bg);
+    border-color: var(--badge-success-border);
+    color: var(--badge-success-text);
+  }
+
+  .badge-warning {
+    background-color: var(--badge-warning-bg);
+    border-color: var(--badge-warning-border);
+    color: var(--badge-warning-text);
+  }
+
+  .badge-danger {
+    background-color: var(--badge-danger-bg);
+    border-color: var(--badge-danger-border);
+    color: var(--badge-danger-text);
+  }
+
+  .badge-neutral {
+    background-color: var(--badge-neutral-bg);
+    border-color: var(--badge-neutral-border);
+    color: var(--badge-neutral-text);
+  }
+
+  /* Legacy badge classes for backward compatibility */
+  .badge-muscle-peito {
+    background-color: var(--badge-muscle-peito-bg);
+    border-color: var(--badge-muscle-peito-border);
+    color: var(--badge-muscle-peito-text);
+  }
+
+  .badge-muscle-costas {
+    background-color: var(--badge-muscle-costas-bg);
+    border-color: var(--badge-muscle-costas-border);
+    color: var(--badge-muscle-costas-text);
+  }
+
+  .badge-muscle-pernas {
+    background-color: var(--badge-muscle-pernas-bg);
+    border-color: var(--badge-muscle-pernas-border);
+    color: var(--badge-muscle-pernas-text);
+  }
+
+  .badge-muscle-ombro {
+    background-color: var(--badge-muscle-ombro-bg);
+    border-color: var(--badge-muscle-ombro-border);
+    color: var(--badge-muscle-ombro-text);
+  }
+
+  .badge-muscle-bracos {
+    background-color: var(--badge-muscle-bracos-bg);
+    border-color: var(--badge-muscle-bracos-border);
+    color: var(--badge-muscle-bracos-text);
+  }
+
+  .badge-muscle-core {
+    background-color: var(--badge-muscle-core-bg);
+    border-color: var(--badge-muscle-core-border);
+    color: var(--badge-muscle-core-text);
+  }
+
+  .badge-muscle-cardio {
+    background-color: var(--badge-muscle-cardio-bg);
+    border-color: var(--badge-muscle-cardio-border);
+    color: var(--badge-muscle-cardio-text);
+  }
+
+  .badge-muscle-corpo-todo {
+    background-color: var(--badge-muscle-corpo-todo-bg);
+    border-color: var(--badge-muscle-corpo-todo-border);
+    color: var(--badge-muscle-corpo-todo-text);
+  }
+
+  .badge-muscle-geral {
+    background-color: var(--badge-muscle-geral-bg);
+    border-color: var(--badge-muscle-geral-border);
+    color: var(--badge-muscle-geral-text);
+  }
+
+  .badge-status-active {
+    background-color: var(--badge-status-active-bg);
+    border-color: var(--badge-status-active-border);
+    color: var(--badge-status-active-text);
+  }
+
+  .badge-status-inactive {
+    background-color: var(--badge-status-inactive-bg);
+    border-color: var(--badge-status-inactive-border);
+    color: var(--badge-status-inactive-text);
+  }
+
+  /* Exercise Type Badges */
+  .badge-exercise-normal {
+    background-color: var(--badge-exercise-normal-bg);
+    border-color: var(--badge-exercise-normal-border);
+    color: var(--badge-exercise-normal-text);
+  }
+
+  .badge-exercise-dropset {
+    background-color: var(--badge-exercise-dropset-bg);
+    border-color: var(--badge-exercise-dropset-border);
+    color: var(--badge-exercise-dropset-text);
+  }
+
+  .badge-exercise-superset {
+    background-color: var(--badge-exercise-superset-bg);
+    border-color: var(--badge-exercise-superset-border);
+    color: var(--badge-exercise-superset-text);
+  }
+
+  .badge-exercise-pyramid {
+    background-color: var(--badge-exercise-pyramid-bg);
+    border-color: var(--badge-exercise-pyramid-border);
+    color: var(--badge-exercise-pyramid-text);
+  }
+
+  /* Navigation */
+  .nav-rail {
+    @apply flex items-center justify-between gap-3 rounded-lg border border-border-subtle bg-surface px-4 py-2;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .nav-pill {
+    @apply inline-flex items-center gap-2 rounded-full border border-border-subtle bg-surface px-3 py-2 text-xs font-medium text-foreground transition-colors hover:bg-surface-muted;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .nav-pill-ghost {
+    @apply border-transparent bg-transparent text-muted-foreground shadow-none hover:bg-surface-muted;
+  }
+
+  .nav-pill-danger {
+    @apply border-transparent bg-danger/10 text-danger;
+  }
+
+  /* Typography */
+  .eyebrow {
+    @apply text-xs font-semibold uppercase tracking-wide text-muted-foreground;
+  }
+
+  /* Panels */
+  .surface-panel {
+    @apply relative overflow-hidden rounded-xl border border-border-subtle bg-surface;
+    box-shadow: var(--shadow-md);
+  }
+
+  /* Skeleton loading */
+  .skeleton {
+    position: relative;
+    overflow: hidden;
+    background: var(--skeleton-base);
+    border-radius: var(--radius-sm);
+  }
+
+  .skeleton::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--skeleton-glow);
+    animation: skeleton-shimmer 1.5s ease-in-out infinite;
+    transform: translateX(-100%);
+  }
+
+  /* Premium Input Styling */
+  .input-premium {
+    @apply rounded-xl border border-border-subtle bg-surface px-4 py-3 text-foreground;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .input-premium:hover {
+    border-color: var(--border-strong);
+  }
+
+  .input-premium:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow:
+      0 0 0 3px rgba(22, 163, 74, 0.15),
+      0 1px 2px rgba(0, 0, 0, 0.03);
+  }
+
+  .input-premium::placeholder {
+    color: var(--muted);
+    opacity: 0.7;
+  }
+
+  /* Error state for inputs */
+  .input-error {
+    border-color: var(--danger) !important;
+    box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.1);
+  }
+
+  /* Floating label effect */
+  .input-floating-container {
+    position: relative;
+  }
+
+  .input-floating-label {
+    position: absolute;
+    left: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--muted);
+    transition: all 0.15s ease;
+    pointer-events: none;
+    font-size: 0.875rem;
+  }
+
+  .input-floating:focus~.input-floating-label,
+  .input-floating:not(:placeholder-shown)~.input-floating-label {
+    top: 0;
+    transform: translateY(-50%) scale(0.85);
+    background: var(--surface);
+    padding: 0 0.25rem;
+    color: var(--primary);
+  }
+
+  /* Enhanced Empty State */
+  .empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 3rem 1.5rem;
+    text-align: center;
+  }
+
+  .empty-state-icon {
+    width: 4rem;
+    height: 4rem;
+    margin-bottom: 1.5rem;
+    color: var(--muted);
+    opacity: 0.5;
+  }
+
+  .empty-state-title {
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: var(--foreground);
+    margin-bottom: 0.5rem;
+  }
+
+  .empty-state-description {
+    font-size: 0.875rem;
+    color: var(--muted-foreground);
+    max-width: 20rem;
+    margin-bottom: 1.5rem;
+  }
+
+  /* Premium Loading Skeleton Variants */
+  .skeleton-text {
+    height: 1rem;
+    border-radius: 0.25rem;
+  }
+
+  .skeleton-title {
+    height: 1.5rem;
+    width: 60%;
+    border-radius: 0.25rem;
+  }
+
+  .skeleton-avatar {
+    width: 3rem;
+    height: 3rem;
+    border-radius: 9999px;
+  }
+
+  .skeleton-button {
+    height: 2.5rem;
+    width: 6rem;
+    border-radius: 0.5rem;
+  }
+
+  .skeleton-card {
+    height: 8rem;
+    border-radius: 0.75rem;
+  }
+}
+
+
+/* ===========================
+   ✨ ANIMATIONS (Simplified)
+   =========================== */
+
+/* Ripple effect for buttons */
+@keyframes ripple {
+  0% {
+    width: 0;
+    height: 0;
+    opacity: 0.5;
+  }
+
+  100% {
+    width: 200px;
+    height: 200px;
+    opacity: 0;
+  }
+}
+
+.animate-ripple {
+  animation: ripple 0.6s ease-out forwards;
+}
+
+/* Bounce on tap (for cards, list items) */
+@keyframes tap-bounce {
+
+  0%,
+  100% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(0.97);
+  }
+}
+
+.animate-tap-bounce {
+  animation: tap-bounce 0.15s ease-in-out;
+}
+
+@keyframes skeleton-shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slide-up-fade {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slide-down-fade {
+  from {
+    opacity: 0;
+    transform: translateY(-16px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scale-fade {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@layer utilities {
+
+  /* Basic animations */
+  .anim-fade-in {
+    animation: fade-in 200ms ease-out;
+  }
+
+  .anim-section {
+    animation: slide-up-fade 300ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .anim-section-delay {
+    animation: slide-up-fade 300ms cubic-bezier(0.4, 0, 0.2, 1);
+    animation-delay: 75ms;
+    animation-fill-mode: backwards;
+  }
+
+  /* Page transition animations */
+  .page-enter {
+    animation: slide-up-fade 350ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .page-enter-delay-1 {
+    animation: slide-up-fade 350ms cubic-bezier(0.4, 0, 0.2, 1);
+    animation-delay: 50ms;
+    animation-fill-mode: backwards;
+  }
+
+  .page-enter-delay-2 {
+    animation: slide-up-fade 350ms cubic-bezier(0.4, 0, 0.2, 1);
+    animation-delay: 100ms;
+    animation-fill-mode: backwards;
+  }
+
+  .page-enter-delay-3 {
+    animation: slide-up-fade 350ms cubic-bezier(0.4, 0, 0.2, 1);
+    animation-delay: 150ms;
+    animation-fill-mode: backwards;
+  }
+
+  /* Card/element entrance */
+  .card-enter {
+    animation: scale-fade 250ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  /* Stagger helper classes for grids */
+  .stagger-item:nth-child(1) {
+    animation-delay: 0ms;
+  }
+
+  .stagger-item:nth-child(2) {
+    animation-delay: 30ms;
+  }
+
+  .stagger-item:nth-child(3) {
+    animation-delay: 60ms;
+  }
+
+  .stagger-item:nth-child(4) {
+    animation-delay: 90ms;
+  }
+
+  .stagger-item:nth-child(5) {
+    animation-delay: 120ms;
+  }
+
+  .stagger-item:nth-child(6) {
+    animation-delay: 150ms;
+  }
+
+  .stagger-item:nth-child(7) {
+    animation-delay: 180ms;
+  }
+
+  .stagger-item:nth-child(8) {
+    animation-delay: 210ms;
+  }
+
+  .stagger-item:nth-child(9) {
+    animation-delay: 240ms;
+  }
+
+  .stagger-item:nth-child(10) {
+    animation-delay: 270ms;
+  }
+
+  .stagger-item:nth-child(11) {
+    animation-delay: 300ms;
+  }
+
+  .stagger-item:nth-child(12) {
+    animation-delay: 330ms;
+  }
+}
+
+/* ===========================
+   📱 APP SHELL
+   =========================== */
+
+.app-shell {
+  @apply min-h-screen bg-background text-foreground;
+}
+
+.app-shell-inner {
+  @apply mx-auto flex max-w-[140rem] flex-col px-4 py-6 sm:px-6 lg:px-10;
+}
+
+.app-shell-panel {
+  @apply rounded-xl border border-border-subtle bg-surface;
+  box-shadow: var(--shadow-sm);
+}
+
+.app-main {
+  @apply w-full pt-4 pb-6 sm:pt-6;
+  /* Add padding for fixed bottom navigation on mobile */
+  padding-bottom: calc(7rem + env(safe-area-inset-bottom, 0px));
+}
+
+/* Remove extra bottom padding on desktop where bottom bar is hidden */
+@media (min-width: 768px) {
+  .app-main {
+    padding-bottom: 1.5rem;
+  }
+}
+
+/* ===========================
+   🎯 UTILITY CLASSES
+   =========================== */
+
+/* Simple list animation - no stagger delays */
+.anim-kpi-grid>*,
+.anim-list-soft>* {
+  animation: fade-in 200ms ease-out;
+}
+
+/* Badge animation */
+.anim-badge-press {
+  transition: transform 100ms ease-out;
+}
+
+.anim-badge-press:active {
+  transform: scale(0.97);
+}
+
+.anim-pulse-soft {
+  animation: pulse-soft 2s ease-in-out infinite;
+}
+
+@keyframes pulse-soft {
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.7;
+  }
+}
+
+/* ===========================
+   🌙 DARK MODE ENHANCEMENTS
+   =========================== */
+
+/* Improved focus visibility in dark mode */
+:root[data-theme="dark"] *:focus-visible {
+  outline-color: var(--primary);
+  outline-offset: 2px;
+}
+
+/* Smoother text rendering in dark mode */
+:root[data-theme="dark"] {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Dark mode glass effect (for modals/overlays) */
+.glass-dark {
+  background: rgba(30, 41, 59, 0.85);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(71, 85, 105, 0.3);
+}
+
+/* High contrast text for important labels in dark mode */
+:root[data-theme="dark"] .text-high-contrast {
+  color: #ffffff;
+  text-shadow: 0 0 1px rgba(0, 0, 0, 0.3);
+}
+
+/* Better hover states in dark mode */
+:root[data-theme="dark"] .interactive-card {
+  transition: background-color 0.2s, border-color 0.2s, transform 0.15s;
+}
+
+:root[data-theme="dark"] .interactive-card:hover {
+  background-color: var(--surface-muted);
+  border-color: var(--border-strong);
+}
+
+:root[data-theme="dark"] .interactive-card:active {
+  transform: scale(0.99);
+}
+
+/* ===========================
+   ✨ PREMIUM ANIMATIONS
+   =========================== */
+
+/* Shimmer animation for premium elements */
+@keyframes shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.animate-shimmer {
+  animation: shimmer 3s ease-in-out infinite;
+}
+
+/* Pulse glow for active states */
+@keyframes pulse-glow {
+
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(var(--primary-rgb, 22, 163, 74), 0.4);
+  }
+
+  50% {
+    box-shadow: 0 0 20px 4px rgba(var(--primary-rgb, 22, 163, 74), 0.2);
+  }
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+/* Float animation for decorative elements */
+@keyframes float {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+/* Scale bounce for interactions */
+@keyframes scale-bounce {
+  0% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.05);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+
+.animate-scale-bounce {
+  animation: scale-bounce 0.3s ease-out;
+}
+
+/* Premium hover lift effect */
+.hover-lift {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.hover-lift:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px -5px rgba(0, 0, 0, 0.1), 0 4px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+/* Glass morphism utility */
+.glass {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+:root[data-theme="dark"] .glass {
+  background: rgba(30, 41, 59, 0.7);
+  border: 1px solid rgba(71, 85, 105, 0.3);
+}
+
+/* Premium gradient text */
+.text-gradient {
+  background: linear-gradient(135deg, var(--primary) 0%, #22c55e 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Glow effect for premium elements */
+.glow-primary {
+  box-shadow: 0 0 20px rgba(22, 163, 74, 0.3);
+}
+
+.glow-primary-lg {
+  box-shadow: 0 0 40px rgba(22, 163, 74, 0.4);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,41 @@
+{
+    "cli": {
+        "version": ">= 3.0.0"
+    },
+    "build": {
+        "development": {
+            "developmentClient": true,
+            "distribution": "internal",
+            "env": {
+                "APP_ENV": "development",
+                "EXPO_PUBLIC_API_URL": "http://192.168.50.140:3003/api",
+                "EXPO_PUBLIC_APP_URL": "http://192.168.50.140:3003"
+            },
+            "android": {
+                "buildType": "apk"
+            }
+        },
+        "preview": {
+            "distribution": "internal",
+            "channel": "preview",
+            "env": {
+                "APP_ENV": "preview"
+            },
+            "android": {
+                "buildType": "apk"
+            }
+        },
+        "production": {
+            "channel": "production",
+            "env": {
+                "APP_ENV": "production"
+            },
+            "android": {
+                "buildType": "apk"
+            }
+        }
+    },
+    "submit": {
+        "production": {}
+    }
+}

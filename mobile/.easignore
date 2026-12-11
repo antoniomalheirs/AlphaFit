@@ -1,0 +1,8 @@
+# EAS Build ignore file
+# Exclude native build folders (they get regenerated on EAS servers)
+android/
+ios/
+
+# Large generated folders
+.expo/
+node_modules/

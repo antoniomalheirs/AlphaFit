@@ -1,0 +1,27 @@
+# Robots.txt for Alphafitv2
+# https://www.robotstxt.org/robotstxt.html
+
+User-agent: *
+Allow: /
+
+# Public pages
+Allow: /login
+Allow: /register
+Allow: /forgot-password
+
+# Block private/authenticated routes
+Disallow: /app
+Disallow: /clients
+Disallow: /exercises
+Disallow: /client-tasks
+Disallow: /client-assessments
+Disallow: /feedback
+Disallow: /heatmap
+Disallow: /profile
+Disallow: /subscription
+
+# Block API routes
+Disallow: /api/
+
+# Sitemap location
+Sitemap: https://perfalphihit.vercel.app/sitemap.xml

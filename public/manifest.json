@@ -1,0 +1,31 @@
+{
+    "name": "AlphaFit - Personal Trainer",
+    "short_name": "AlphaFit",
+    "description": "Plataforma de gestão para personal trainers",
+    "start_url": "/app",
+    "scope": "/",
+    "display": "standalone",
+    "orientation": "portrait",
+    "theme_color": "#10b981",
+    "background_color": "#0a0a0a",
+    "icons": [
+        {
+            "src": "/AppIcon.ico",
+            "sizes": "any",
+            "type": "image/x-icon"
+        },
+        {
+            "src": "/AppIconSec.ico",
+            "sizes": "192x192",
+            "type": "image/x-icon",
+            "purpose": "maskable"
+        }
+    ],
+    "categories": [
+        "fitness",
+        "health",
+        "business"
+    ],
+    "lang": "pt-BR",
+    "dir": "ltr"
+}
